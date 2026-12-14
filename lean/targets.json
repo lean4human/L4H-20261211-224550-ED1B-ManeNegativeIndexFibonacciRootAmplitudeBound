@@ -31,8 +31,8 @@
         "locator": "Section Six, Conjecture Six dot Six, first sentence, printed page twenty. The initial values and backward recurrence are on printed page two, and the root amplitude convention is on printed page nineteen.",
         "path": "README.md",
         "prior_credit": "S. R. Mane proposed the bound and specified how to treat polynomials with no nonzero roots and the zero polynomial.",
-        "revision": "18c442118ea5e3c7285f8524262459a19fca3e58",
-        "sha256": "556f73c0d70c1cb0505aeb983ca6ce2e2b6111724e512072b58ef90b600e02c9"
+        "revision": "8020a46b54a6209ea36ad8fa5fe39b00fb3761ad",
+        "sha256": "cc35382e76ed32ef0f7e7371f96e1ac7c0cf5ffb68114daa090d5c4f8cbaa8b8"
       },
       "state": "preparing",
       "target_digest": "9bedfbdcc08c24714ba4ae3a187d6e0b240898231b558fa3329817b7be7c0b5e"
