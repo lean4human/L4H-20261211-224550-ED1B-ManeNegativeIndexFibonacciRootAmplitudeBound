@@ -24,6 +24,30 @@
           "value": "该猜想用递推的阶数和负下标的绝对值，给出非零复根的模取相应次幂后的最大值的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "初值区间保留两个端点。n=0 可作递推初值但不在结论范围。对零多项式、非零常数、仅有零根和存在非零根的多项式均有明确的幅值。",
+        "correspondence": {
+          "conclusion": "每个负下标的根幅至多等于 |n| 除以 k 的下取整。恒零或无非零复根时根幅为零。",
+          "correspondence": "双向递推使 Lean 中的 F 存在且唯一。复系数映射保留根条件，有限幅值集合并入零的实数上确界给出原根幅。自然数除法产生精确下取整。",
+          "definitions": "印刷第 2 页固定初值和反向递推。第 16 页五点一式给出因子分解，第 19 页末段定义非零复根的模的 k 次幂最大值并规定空情形取零。",
+          "hypotheses": "任取整数阶数 k≥3。由长度 k 的初值窗口与对全体整数下标成立的反向递推确定整数系数多项式。结论仅要求 n<0。",
+          "reviewer": "site-review-bdLRg9gEf1P6IWZ_t0CGrYt6C4fhn-hJ6G1wfMuiLwQ",
+          "scope": "完整覆盖指定的第一句，包括所有负下标和所有阶数 k≥3。后一条关于负倍数下标处取等，以及随余数变化的斜率描述，是该编号下的其他陈述。",
+          "source_statement": "S. R. Mane, arXiv:2507.11596v4, Section 6, Conjecture 6.6, first sentence, printed page 20. “For fixed k ≥ 3 and n < 0, the upper bound is ζₙ,ₖ ≤ ⌊|n|/k⌋.”"
+        },
+        "dependencies": "固定原文为 2026 年 arXiv:2507.11596v4。初值和递推取自第 2 页，根条件及取零约定取自第 16 和第 19 页，完整上界取自第 20 页。冻结目标声明为 wishpool_target_prop。",
+        "domains": "阶数用受下界约束的自然数表示，序列下标取整数，多项式系数取整数，根取复数，幅值及最终比较在实数中。",
+        "evidence": {
+          "audit_sha256": "4aa2d5343bf335cfb9383a86d52e7540585a3a4c810e07b114309bfc9fc1e8aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "68accc7aa624757ce2e7744e783d8d76c1f2e19a4cefd63270d2bc7dca4b1322"
+        },
+        "nonvacuity": "初值窗口可用递推双向延拓。第 10 页给出 F_{−2k,k}=−x(x^k+2)，任一复数 k 次根 z 满足 z^k=−2 时幅值为二，故非零根情形可实现。",
+        "preparer": "site-publication-8020a46b54a6209ea36ad8fa5fe39b00fb3761ad",
+        "reviewer": "site-review-bdLRg9gEf1P6IWZ_t0CGrYt6C4fhn-hJ6G1wfMuiLwQ",
+        "source_sha256": "cc35382e76ed32ef0f7e7371f96e1ac7c0cf5ffb68114daa090d5c4f8cbaa8b8",
+        "target_digest": "9bedfbdcc08c24714ba4ae3a187d6e0b240898231b558fa3329817b7be7c0b5e"
+      },
       "source": {
         "authors": [
           "S. R. Mane"
@@ -34,7 +58,7 @@
         "revision": "8020a46b54a6209ea36ad8fa5fe39b00fb3761ad",
         "sha256": "cc35382e76ed32ef0f7e7371f96e1ac7c0cf5ffb68114daa090d5c4f8cbaa8b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9bedfbdcc08c24714ba4ae3a187d6e0b240898231b558fa3329817b7be7c0b5e"
     }
   }
