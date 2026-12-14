@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 3$, the polynomials lie in $\\mathbb Z[x]$",
+      "id": "order-and-coefficients",
+      "lean_fragment": "∀ k : ℕ, 3 ≤ k →\n    ∀ F : ℤ → Polynomial ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_{1,k}(x)=1,\\qquad F_{n,k}(x)=0\\quad\\text{for }2-k\\le n\\le 0.",
+      "id": "initial-window",
+      "lean_fragment": "F 1 = 1 →\n      (∀ n : ℤ, 2 - (k : ℤ) ≤ n → n ≤ 0 → F n = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_{n,k}(x)=F_{n+k,k}(x)-\\sum_{j=1}^{k-1}x^j F_{n+j,k}(x).",
+      "id": "backward-recurrence",
+      "lean_fragment": "∀ n : ℤ,\n        F n = F (n + (k : ℤ)) -\n          (Finset.Ico 1 k).sum (fun j => Polynomial.X ^ j * F (n + (j : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $F_{n,k}$ is nonzero and has a nonzero complex root, let $\\zeta_{n,k}$ be the maximum of $|z|^k$ over all its nonzero complex roots $z$.",
+      "id": "complex-roots-and-maximum",
+      "lean_fragment": "let p := F n\n        let amplitudes : Set ℝ :=\n          (fun z : ℂ => ‖z‖ ^ k) ''\n            {z : ℂ | p ≠ 0 ∧ z ≠ 0 ∧ (p.map (Int.castRingHom ℂ)).eval z = 0}\n        sSup (({0} : Set ℝ) ∪ amplitudes)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\zeta_{n,k}=0$ if $F_{n,k}$ is identically zero or has no nonzero complex roots.",
+      "id": "zero-amplitude-convention",
+      "lean_fragment": "let p := F n\n        let amplitudes : Set ℝ :=\n          (fun z : ℂ => ‖z‖ ^ k) ''\n            {z : ℂ | p ≠ 0 ∧ z ≠ 0 ∧ (p.map (Int.castRingHom ℂ)).eval z = 0}\n        sSup (({0} : Set ℝ) ∪ amplitudes)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mane conjectured that for every integer $k\\ge 3$ and every integer $n<0$,",
+      "id": "negative-index-domain",
+      "lean_fragment": "∀ n : ℤ, n < 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\zeta_{n,k}\\le \\left\\lfloor \\frac{|n|}{k}\\right\\rfloor.",
+      "id": "floor-upper-bound",
+      "lean_fragment": "sSup (({0} : Set ℝ) ∪ amplitudes) ≤ ((n.natAbs / k : ℕ) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8020a46b54a6209ea36ad8fa5fe39b00fb3761ad",
+  "reading": {
+    "en": {
+      "contribution": "The portal formalization states the first sentence for every allowed order and negative index, with the recurrence, integer coefficients, and the zero-amplitude convention made explicit.",
+      "credit": "S. R. Mane proposed the upper bound in the first sentence of Conjecture 6.6 and defined the root amplitude, including its value for zero polynomials and polynomials without nonzero roots.",
+      "motivation": "The backward recurrence produces negative-index polynomials with widely different nonzero root sizes. Mane’s conjecture proposes a single bound in terms of the index and the recurrence order.",
+      "statement": "Let $F_{n,k}(x)$ be the generalized Fibonacci polynomials determined by the initial values and backward recurrence in the assumptions. If $F_{n,k}$ is nonzero and has a nonzero complex root, let $\\zeta_{n,k}$ be the maximum of $|z|^k$ over all its nonzero complex roots $z$. Set $\\zeta_{n,k}=0$ if $F_{n,k}$ is identically zero or has no nonzero complex roots.\n\nMane conjectured that for every integer $k\\ge 3$ and every integer $n<0$,\n$$\n\\zeta_{n,k}\\le \\left\\lfloor \\frac{|n|}{k}\\right\\rfloor.\n$$",
+      "title": "Mane’s conjectured upper bound for root amplitudes of negative-index generalized Fibonacci polynomials"
+    },
+    "zh": {
+      "contribution": "将第一句按全部允许阶数和负下标录入，把整数多项式、反向递推以及根幅取零约定写入固定 Lean 命题。",
+      "credit": "S. R. Mane 在第六点六猜想第一句提出上界，并规定恒零多项式或没有非零根时根幅取零。",
+      "motivation": "反向递推得到的负下标多项式，其非零根的模可随下标变化。Mane 猜想可用下标绝对值与递推阶数统一给出根幅上界。",
+      "statement": "设 $F_{n,k}(x)$ 为由假设中的初值和反向递推确定的广义斐波那契多项式。若 $F_{n,k}$ 非零且有非零复根，令 $\\zeta_{n,k}$ 为它的所有非零复根 $z$ 的 $|z|^k$ 的最大值。若 $F_{n,k}$ 恒等为零或没有非零复根，则规定 $\\zeta_{n,k}=0$。\n\nMane 猜想，对每个整数 $k\\ge 3$ 和每个整数 $n<0$，均有\n$$\n\\zeta_{n,k}\\le \\left\\lfloor \\frac{|n|}{k}\\right\\rfloor.\n$$",
+      "title": "Mane 关于负下标广义斐波那契多项式根幅的上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224550-ED1B-ManeNegativeIndexFibonacciRootAmplitudeBound",
+  "review_scope": {
+    "boundary_cases": "初值区间保留两个端点。n=0 可作递推初值但不在结论范围。对零多项式、非零常数、仅有零根和存在非零根的多项式均有明确的幅值。",
+    "correspondence": {
+      "conclusion": "每个负下标的根幅至多等于 |n| 除以 k 的下取整。恒零或无非零复根时根幅为零。",
+      "correspondence": "双向递推使 Lean 中的 F 存在且唯一。复系数映射保留根条件，有限幅值集合并入零的实数上确界给出原根幅。自然数除法产生精确下取整。",
+      "definitions": "印刷第 2 页固定初值和反向递推。第 16 页五点一式给出因子分解，第 19 页末段定义非零复根的模的 k 次幂最大值并规定空情形取零。",
+      "hypotheses": "任取整数阶数 k≥3。由长度 k 的初值窗口与对全体整数下标成立的反向递推确定整数系数多项式。结论仅要求 n<0。",
+      "reviewer": "site-review-bdLRg9gEf1P6IWZ_t0CGrYt6C4fhn-hJ6G1wfMuiLwQ",
+      "scope": "完整覆盖指定的第一句，包括所有负下标和所有阶数 k≥3。后一条关于负倍数下标处取等，以及随余数变化的斜率描述，是该编号下的其他陈述。",
+      "source_statement": "S. R. Mane, arXiv:2507.11596v4, Section 6, Conjecture 6.6, first sentence, printed page 20. “For fixed k ≥ 3 and n < 0, the upper bound is ζₙ,ₖ ≤ ⌊|n|/k⌋.”"
+    },
+    "dependencies": "固定原文为 2026 年 arXiv:2507.11596v4。初值和递推取自第 2 页，根条件及取零约定取自第 16 和第 19 页，完整上界取自第 20 页。冻结目标声明为 wishpool_target_prop。",
+    "domains": "阶数用受下界约束的自然数表示，序列下标取整数，多项式系数取整数，根取复数，幅值及最终比较在实数中。",
+    "nonvacuity": "初值窗口可用递推双向延拓。第 10 页给出 F_{−2k,k}=−x(x^k+2)，任一复数 k 次根 z 满足 z^k=−2 时幅值为二，故非零根情形可实现。",
+    "preparer": "site-publication-8020a46b54a6209ea36ad8fa5fe39b00fb3761ad",
+    "reviewer": "site-review-bdLRg9gEf1P6IWZ_t0CGrYt6C4fhn-hJ6G1wfMuiLwQ",
+    "source_sha256": "cc35382e76ed32ef0f7e7371f96e1ac7c0cf5ffb68114daa090d5c4f8cbaa8b8",
+    "target_digest": "9bedfbdcc08c24714ba4ae3a187d6e0b240898231b558fa3329817b7be7c0b5e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. R. Mane"
+    ],
+    "locator": "Section Six, Conjecture Six dot Six, first sentence, printed page twenty. The initial values and backward recurrence are on printed page two, and the root amplitude convention is on printed page nineteen.",
+    "path": "README.md",
+    "prior_credit": "S. R. Mane proposed the bound and specified how to treat polynomials with no nonzero roots and the zero polynomial.",
+    "revision": "8020a46b54a6209ea36ad8fa5fe39b00fb3761ad",
+    "sha256": "cc35382e76ed32ef0f7e7371f96e1ac7c0cf5ffb68114daa090d5c4f8cbaa8b8"
+  },
+  "source_digest": "cc35382e76ed32ef0f7e7371f96e1ac7c0cf5ffb68114daa090d5c4f8cbaa8b8",
+  "sources": {
+    "README.md": {
+      "sha256": "cc35382e76ed32ef0f7e7371f96e1ac7c0cf5ffb68114daa090d5c4f8cbaa8b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k →\n    ∀ F : ℤ → Polynomial ℤ,\n      F 1 = 1 →\n      (∀ n : ℤ, 2 - (k : ℤ) ≤ n → n ≤ 0 → F n = 0) →\n      (∀ n : ℤ,\n        F n = F (n + (k : ℤ)) -\n          (Finset.Ico 1 k).sum (fun j => Polynomial.X ^ j * F (n + (j : ℤ)))) →\n      ∀ n : ℤ, n < 0 →\n        let p := F n\n        let amplitudes : Set ℝ :=\n          (fun z : ℂ => ‖z‖ ^ k) ''\n            {z : ℂ | p ≠ 0 ∧ z ≠ 0 ∧ (p.map (Int.castRingHom ℂ)).eval z = 0}\n        sSup (({0} : Set ℝ) ∪ amplitudes) ≤ ((n.natAbs / k : ℕ) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "9bedfbdcc08c24714ba4ae3a187d6e0b240898231b558fa3329817b7be7c0b5e"
+  },
+  "target_id": "proposition"
+}

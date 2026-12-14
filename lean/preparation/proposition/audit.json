@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最小阶数三纳入目标。论文也定义 k=2 的多项式，但第一句的上界从 k=3 开始。",
+      "clause": "order-and-coefficients",
+      "conclusion": "对每个合格阶数比较由该阶数确定的多项式根幅，因而上下界及根幅的幂指数都使用同一个 k。",
+      "definitions": "Polynomial ℤ 以整数为系数。F 的自变量是整数下标，之后复数求值使用规范的系数映射。",
+      "dependencies": "依据印刷第 2 页的一点二式和一点三式，以及第 20 页第一句中明确的 k≥3。",
+      "hypotheses": "阶数至少为三是猜想六点六第一句的显式条件。一点二式和一点三式用整数系数构造多项式。",
+      "nonvacuity": "例如 k=3 时，以三个连续初值按递推向两端构造存在的整数系数序列，故阶数前提可实现。",
+      "quantifiers": "Lean 对所有自然数 k 加上 3 ≤ k 的前提，恰好枚举原句中所有不小于三的整数递推阶数。",
+      "scope_and_credit": "S. R. Mane 将第 20 页第一句的适用范围定为所有整数 k≥3，本目标保留这一范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2−k 与 n=0 均纳入零初值。n=1 是紧邻初值区间右端的单位值，n=1−k 则由递推得一。",
+      "clause": "initial-window",
+      "conclusion": "这段初值确定上界所针对的规范序列。给定双向递推，初值相同的两组多项式逐项相同。",
+      "definitions": "Lean 中等式两侧的 0 和 1 是常值多项式。区间下界在整数中相减，保留负值。",
+      "dependencies": "依据印刷第 2 页一点二式紧接的初值，以及一点三式对长度 k 的窗口的更新方式。",
+      "hypotheses": "初值中恰有 k−1 个零值和一个单位值，组成长度 k 的连续区间，供两向递推启动。",
+      "nonvacuity": "先将闭区间置零、将下标一置为单位多项式，即可定义完整初始窗口。首个向下步得到非零常数一。",
+      "quantifiers": "对整数 n 的两个不等式选定闭区间 [2−k,0] 内的每个下标，并另外指定下标一。",
+      "scope_and_credit": "采用 S. R. Mane 为本文 k 阶多项式选用的初始窗口。原文说明其递推定义沿用 Hoggatt 与 Bicknell。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1−k 时第 k 项落在下标一，中间项均为零初值。对任意合格阶数求和不含 j=0 或 j=k。",
+      "clause": "backward-recurrence",
+      "conclusion": "Lean 等式保留减去加权和的方向，且每项幂指数 j 配对 n+j，与论文一点三式逐项一致。",
+      "definitions": "Polynomial.X 对应形式变量 x。乘积 xʲF_{n+j,k} 的指数是自然数，平移后的下标仍在整数中。",
+      "dependencies": "依据第 2 页一点三式。将一点二式的下标替换成 n+k 并移项即可得到相同的反向递推。",
+      "hypotheses": "已给 F 1 和连续零初值。递推的两端系数为单位元，因而逐项向下或移项向上都可确定新多项式。",
+      "nonvacuity": "从初值窗口往下应用减法、往上应用移项所得加法，两端都留在整数多项式环内并覆盖所有下标。",
+      "quantifiers": "递推对所有整数 n 生效。求和指标 j 取自然数，半开区间 Ico 1 k 从一到 k−1。",
+      "scope_and_credit": "此递推是论文采用的多项式定义。目标采用所有满足该定义的 F，数学上等价于固定唯一的规范序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零根被集合谓词排除。重复根只改变重数，各根的模取 k 次幂的最大值与重数无关。",
+      "clause": "complex-roots-and-maximum",
+      "conclusion": "非零多项式的根集有限，其幅值像集也有限。存在根时各幅值为正，加入零后实数上确界仍是原最大值。",
+      "definitions": "p.map (Int.castRingHom ℂ) 将系数映入复数域，eval z 表示复数求值，‖z‖ 为复数的模。",
+      "dependencies": "依据第 16 页五点一式以及第 19 页末段。z≠0 时因子 z 的 r 次幂非零，两个根条件等价。",
+      "hypotheses": "本情形中 p≠0 且存在非零复根。整数嵌入复数的单射性确保系数映射后仍为非零多项式。",
+      "nonvacuity": "取 n=−2k，论文算出 F_{−2k,k}=−x(x^k+2)，存在满足 z^k=−2 的非零复根，根幅为二。",
+      "quantifiers": "对每个已选 k 和负下标 n，集合遍及所有满足多项式方程的非零复数 z。",
+      "scope_and_credit": "根幅定义来自 S. R. Mane。直接对 F 的非零根取模保留其定义，并覆盖所有复根方向。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k≥3 时 n=−1 落在零初值区间。n=1−k 的多项式是常数一。n=−k 的多项式为 −x，仅有零根。",
+      "clause": "zero-amplitude-convention",
+      "conclusion": "两个情形的幅值像集都为空，合并后集合是 {0}，实数上确界等于零，满足非负的右端。",
+      "definitions": "p≠0 守卫排除恒零多项式，z≠0 排除零根。并入实数单点集合 {0} 给空幅值像集赋值。",
+      "dependencies": "依据印刷第 19 页最后一段的明确约定。第 10 页三点二式后的第 2 项计算了边界的两个非零多项式。",
+      "hypotheses": "若 p 恒为零，守卫对所有 z 失败。若 p 非零但没有非零根，求值条件与 z≠0 无法同时满足。",
+      "nonvacuity": "这两类都由规范的 F 实际给出，且 F_{−2k,k} 还有非零根。因而守卫并未排除所有下标。",
+      "quantifiers": "每个允许的 k、n 都适用取零约定，包括给出恒零多项式或只给出零根的下标。",
+      "scope_and_credit": "恒零和无非零根均取零由 S. R. Mane 在根幅定义中明确规定，这两个情形仍在全称上界的范围内。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=−1 是最大允许下标，n=0 不进入本上界。k=3 时 n=−6 与 n=−5 均在范围内。",
+      "clause": "negative-index-domain",
+      "conclusion": "其后的幅值上界对每个负下标独立断言，既覆盖 k 的负倍数也覆盖余数不同的下标。",
+      "definitions": "n 指论文中多项式的原始整数下标。未用商 q 或余数 r 替换下标作为量词范围。",
+      "dependencies": "依据第 20 页猜想六点六第一句。第二句的取等需要另一项余数限制，不能转入第一句的前提。",
+      "hypotheses": "n<0 只限制上界所覆盖的下标。用于确定 F 的递推依然对整条整数下标序列成立。",
+      "nonvacuity": "论文给出 F_{−(2k−1),k}=1+x^k，说明 k 的非倍数下标也确有非零复根可供比较。",
+      "quantifiers": "Lean 对 n 使用整数域和严格不等式 n<0，且 k 的全称量词在外层，保留所有阶数与负下标的组合。",
+      "scope_and_credit": "录入的是 S. R. Mane 独立断言的所有负下标上界。取等以及后续分支斜率描述各有自己的陈述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 |n|<k，商为零，零幅条件仍适用。n=−(2k−1) 时商为一，n=−2k 时商恰为二。",
+      "clause": "floor-upper-bound",
+      "conclusion": "Lean 保留非严格的 ≤，包括恰好达到上界的情形。命题的否定对应至少一组合乎定义的下标超界。",
+      "definitions": "n.natAbs 给出自然数 |n|，在自然数中除以正整数 k 得下取整，随后嵌入实数与根幅比较。",
+      "dependencies": "依据第 20 页第一句与第 19 页幅值定义。第 10 页三点二式后的明算给出满足等号和严格不等号的实例。",
+      "hypotheses": "k≥3 保证分母为正。根幅由非零复根的有限像集或单点集合确定，实数上确界具有原文含义。",
+      "nonvacuity": "F_{−2k,k}=−x(x^k+2) 的幅值为二且右端为二。F_{−k,k}=−x 的零幅严格小于右端一。",
+      "quantifiers": "根幅上界覆盖每一阶 k≥3 和每个负整数 n。右端随 n 的绝对值和固定阶数 k 变化。",
+      "scope_and_credit": "Mane 的非严格上界完整保留。交接给出的 k=3、n=−15 严格上界见证只否证另立的普遍取等命题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "68accc7aa624757ce2e7744e783d8d76c1f2e19a4cefd63270d2bc7dca4b1322",
+  "repository": "lean4human/L4H-20261211-224550-ED1B-ManeNegativeIndexFibonacciRootAmplitudeBound",
+  "reviewer_operation": "site-review-bdLRg9gEf1P6IWZ_t0CGrYt6C4fhn-hJ6G1wfMuiLwQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已按 source.json 的 SHA-256 核验固定 PDF，直接读取印刷第 20 页猜想六点六的第一句，并回读第 2、16、19 页的定义。第一句给出了所有 k≥3 与 n<0 的非严格上界，证明该目标可回答这一断言，否证则需某个允许下标的根幅严格超过下取整。第 10 页的已证情形中，n=−k 的根幅为零，n=−2k 的根幅为二，分别给出严格小于上界和达到上界的情形。后续取等与分支趋势另有陈述，已知取等反例不会违反本式。同版管理详情的四条中英引文与原发布请求一致。首条保留 original-conjecture、S. R. Mane 和 sourceYear 2026，其他三条对应初值递推、因子分解及根幅定义。现有交接所载特例及第二句的否证未覆盖此全称上界，保留形式解答缺口。当前题名修订记录与 revision 3 冻结原稿及管理详情相符。双语题面和假设的原串与 KaTeX 0.19.1 的记录逐项匹配，每种语言十五式均无警告。",
+  "source_digest": "cc35382e76ed32ef0f7e7371f96e1ac7c0cf5ffb68114daa090d5c4f8cbaa8b8",
+  "target_id": "proposition"
+}
