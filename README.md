@@ -24,6 +24,29 @@ $$
 F_{n,k}(x)=F_{n+k,k}(x)-\sum_{j=1}^{k-1}x^j F_{n+j,k}(x).
 $$
 
+## Source attribution
+
+Authors: S. R. Mane
+
+Location: Section Six, Conjecture Six dot Six, first sentence, printed page twenty. The initial values and backward recurrence are on printed page two, and the root amplitude convention is on printed page nineteen.
+
+S. R. Mane proposed the bound and specified how to treat polynomials with no nonzero roots and the zero polynomial.
+
+Previous manuscript commit: `18c442118ea5e3c7285f8524262459a19fca3e58`
+
+## 中文题名
+
+Mane 关于负下标广义斐波那契多项式根幅的上界猜想
+
+## 中文题面
+
+设 $F_{n,k}(x)$ 为由假设中的初值和反向递推确定的广义斐波那契多项式。若 $F_{n,k}$ 非零且有非零复根，令 $\zeta_{n,k}$ 为它的所有非零复根 $z$ 的 $|z|^k$ 的最大值。若 $F_{n,k}$ 恒等为零或没有非零复根，则规定 $\zeta_{n,k}=0$。
+
+Mane 猜想，对每个整数 $k\ge 3$ 和每个整数 $n<0$，均有
+$$
+\zeta_{n,k}\le \left\lfloor \frac{|n|}{k}\right\rfloor.
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
